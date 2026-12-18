@@ -1,0 +1,5 @@
+[project]
+name = "lumi-ai-assistant"
+version = "0.1.0"
+description = "A modular personal AI assistant built with Python"
+requires-python = ">=3.13"
