@@ -62,3 +62,21 @@ def test_chat_whitespace_message():
     assistant = LumiAssistant()
     
     assert assistant.chat("     ") == "Please type a message."
+    
+def test_chat_greeting_in_longer_message():
+    assistant = LumiAssistant()
+    
+    assert assistant.chat("hello lumi") == (
+        "Lumi: Hi! How can I help you?"
+    )
+    
+
+def test_chat_hey_there():
+    assistant = LumiAssistant()
+    
+    assert assistant.chat("hey there") == (
+        "Lumi: Hi! How can I help you?"    
+    )
+    
+
+    

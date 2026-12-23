@@ -19,8 +19,9 @@ class LumiAssistant:
             "what is your name?": f"{self.name}: I'm {self.name}!"
         }
         
-        return responses.get(
-            message,
-            f"{self.name}: I'm not sure how to respond to that yet."
-        )
+        for keyword, response in responses.items():
+            if keyword in message:
+                return response
+        
+        return f"{self.name}: I'm not sure how to respond to that yet."
         
