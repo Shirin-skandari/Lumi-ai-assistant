@@ -10,15 +10,17 @@ class LumiAssistant:
             return "Please type a message."
 
         message = message.strip().lower()
-
-        if message == "hello":
-            return f"{self.name}: Hi! How can I help you?"
-
-        elif message == "how are you?":
-            return f"{self.name}: I'm doing great! Thanks for asking."
-
-        elif message == "what is your name?":
-            return f"{self.name}: I'm {self.name}!"
-
-        else:
-            return f"{self.name}: I'm not sure how to respond to that yet."
+        
+        responses = {
+            "hello": f"{self.name}: Hi! How can I help you?",
+            "hi": f"{self.name}: Hi! How can I help you?",
+            "hey": f"{self.name}: Hi! How can I help you?",
+            "how are you?": f"{self.name}: I'm doing great! Thanks for asking.",
+            "what is your name?": f"{self.name}: I'm {self.name}!"
+        }
+        
+        return responses.get(
+            message,
+            f"{self.name}: I'm not sure how to respond to that yet."
+        )
+        
