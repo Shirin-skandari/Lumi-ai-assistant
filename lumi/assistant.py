@@ -1,3 +1,5 @@
+from lumi.responses import get_responses
+
 class LumiAssistant:
     def __init__(self, name: str = "Lumi"):
         self.name = name
@@ -11,13 +13,7 @@ class LumiAssistant:
 
         message = message.strip().lower()
         
-        responses = {
-            "hello": f"{self.name}: Hi! How can I help you?",
-            "hi": f"{self.name}: Hi! How can I help you?",
-            "hey": f"{self.name}: Hi! How can I help you?",
-            "how are you?": f"{self.name}: I'm doing great! Thanks for asking.",
-            "what is your name?": f"{self.name}: I'm {self.name}!"
-        }
+        responses = get_responses(self.name)
         
         for keyword, response in responses.items():
             if keyword in message:
