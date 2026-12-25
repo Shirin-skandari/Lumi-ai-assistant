@@ -16,7 +16,10 @@ class LumiAssistant:
         responses = get_responses(self.name)
         
         for keyword, response in responses.items():
-            if keyword in message:
+            if " " in keyword:
+                if keyword in message:
+                    return response
+            elif keyword in message.split():
                 return response
         
         return f"{self.name}: I'm not sure how to respond to that yet."
